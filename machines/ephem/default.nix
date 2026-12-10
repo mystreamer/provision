@@ -8,45 +8,21 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ../../modules/nixos-base.nix
-      ../../modules/desktop.nix
-      ../../programs/services
+      ../../modules/ephem-server.nix
     ];
 
   # networking.nat.enable = true;
   # networking.nat.internalInterfaces = ["ve-+"];  # All container interfaces
   # networking.nat.externalInterface = "ens160";
 
-  # Service ports (xrdp's 3389 is opened in modules/desktop.nix)
-  networking.firewall.allowedTCPPorts = [ 2342 3000 8045 ];
-  networking.firewall.allowedUDPPortRanges = [ { from = 60000; to = 61000; } ];
-
   # Do not change after install; see `man configuration.nix` / nixos.org options for stateVersion.
   system.stateVersion = "25.05";
-
-  ### SYSTEM-APPS ###
-  environment.systemPackages = with pkgs; [
-    gh
-    cloudflared
-    mosh
-  ];
-
-  nixpkgs.config.problems.handlers = {
-    flet.broken = "warn";
-  };
 
   # age.identityPaths = [ "/home/dylan/.config/sops/age/keys.txt" ];
 
   # Enable cloudflare tunnel
   age.secrets.cloudflared-creds = {
       file = ../../secrets/cloudflaredCreds.age;
-      mode = "0440";
-      owner = "root";
-      group = "root";
-  };
-  
-  age.secrets.postgresCreds = {
-      file = ../../secrets/postgresCreds.age;
       mode = "0440";
       owner = "root";
       group = "root";
@@ -63,13 +39,5 @@
         default = "http_status:404";
       };
     };
-  };
-
-  ### HOME MANAGER ###
-  home-manager.users.dylan = {
-      imports = [ ../../modules/home/nixos.nix ];
-      home.stateVersion = "26.05";
-
-      programs.git.settings.url."git@github.com:".insteadOf = "https://github.com/";
   };
 }

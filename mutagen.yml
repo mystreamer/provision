@@ -23,6 +23,10 @@ sync:
     alpha: ./
     beta: dylan@ephem:~/provision
 
+  ephem-test:
+    alpha: ./
+    beta: dylan@ephem-test:~/provision
+
   # two-way, so a `nix flake update` on devmac flows back to my machine
   devmac:
     mode: two-way-safe

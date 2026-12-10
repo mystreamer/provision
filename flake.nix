@@ -89,6 +89,7 @@
   nixosConfigurations = processConfigurations {
       devnix = nixosSystem "aarch64-linux" [ ./machines/devnix/default.nix ];
       ephem  = nixosSystem "aarch64-linux" [ ./machines/ephem/default.nix ];
+      ephem-test = nixosSystem "aarch64-linux" [ ./machines/ephem-test/default.nix ];
     };
   };
 }
