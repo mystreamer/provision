@@ -22,6 +22,10 @@ darwin-rebuild switch --flake .#devmac
 
 Ephem is a VMWare Fusion VM. The same instructions as for **devnix** will apply though. Just the machine name has to be changed.
 
+## nixOS VM (ephem-test)
+
+Test replica of **ephem** (shared `modules/ephem-server.nix`). Again, it can be set-up like **devnix**. Its host key is `ephemTest` in `secrets/secrets.nix`.
+
 ## nixOS VM (devnix)
 
 ### Initial steps
