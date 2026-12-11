@@ -48,6 +48,7 @@
   ] ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
     claude-code
     orca
+    ori
   ]);
 
   # Allow non-free software installs
